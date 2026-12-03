@@ -103,10 +103,21 @@ handle('save', async d => {
 app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
   const w = new BrowserWindow({
-    width: 920, height: 620, minWidth: 780, minHeight: 540, title: 'ZenDNS', backgroundColor: '#121826',
-    frame: false, // no native title bar: the window is one seamless surface, controls are drawn in the page
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true }
-  });
+  width: 920,
+  height: 620,
+  minWidth: 780,
+  minHeight: 540,
+  title: 'ZenDNS',
+  icon: path.join(__dirname, 'build', 'icon.ico'),
+  backgroundColor: '#121826',
+  frame: false,
+  webPreferences: {
+    preload: path.join(__dirname, 'preload.js'),
+    contextIsolation: true,
+    nodeIntegration: false,
+    sandbox: true
+  }
+});
   w.loadFile('index.html');
   const state = () => w.webContents.send('win-state', w.isMaximized());
   w.on('maximize', state); w.on('unmaximize', state);
