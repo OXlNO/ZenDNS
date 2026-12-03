@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZenDNS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="gradWm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="g1"/><stop offset="1" class="g2"/></linearGradient>
+  <linearGradient id="gradAcc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="g1"/><stop offset="1" class="g2"/></linearGradient>
+</defs></svg>
+<div class="app">
+  <aside>
+    <div class="logo" aria-label="ZenDNS">
+      <svg class="wm" viewBox="0 -740 4080 770" role="img" aria-hidden="true"><path fill="url(#gradWm)" d="M244 -140H546V0H50V-130L350 -562H50V-702H546V-572Z M1201 -238H814Q818 -186 847.5 -158.5Q877 -131 920 -131Q984 -131 1009 -185H1191Q1177 -130 1140.5 -86.0Q1104 -42 1049.0 -17.0Q994 8 926 8Q844 8 780.0 -27.0Q716 -62 680.0 -127.0Q644 -192 644 -279Q644 -366 679.5 -431.0Q715 -496 779.0 -531.0Q843 -566 926 -566Q1007 -566 1070.0 -532.0Q1133 -498 1168.5 -435.0Q1204 -372 1204 -288Q1204 -264 1201 -238ZM1029 -333Q1029 -377 999.0 -403.0Q969 -429 924 -429Q881 -429 851.5 -404.0Q822 -379 815 -333Z M1869 -326V0H1699V-303Q1699 -359 1670.0 -390.0Q1641 -421 1592 -421Q1543 -421 1514.0 -390.0Q1485 -359 1485 -303V0H1314V-558H1485V-484Q1511 -521 1555.0 -542.5Q1599 -564 1654 -564Q1752 -564 1810.5 -500.5Q1869 -437 1869 -326Z M2639 -351Q2639 -248 2593.5 -168.0Q2548 -88 2464.5 -44.0Q2381 0 2271 0H2008V-702H2271Q2382 -702 2465.0 -658.0Q2548 -614 2593.5 -534.5Q2639 -455 2639 -351ZM2465 -351Q2465 -448 2411.0 -502.0Q2357 -556 2260 -556H2179V-148H2260Q2357 -148 2411.0 -201.0Q2465 -254 2465 -351Z M3383 0H3212L2926 -433V0H2755V-702H2926L3212 -267V-702H3383Z M3507 -210H3689Q3693 -171 3716.0 -150.5Q3739 -130 3776 -130Q3814 -130 3836.0 -147.5Q3858 -165 3858 -196Q3858 -222 3840.5 -239.0Q3823 -256 3797.5 -267.0Q3772 -278 3725 -292Q3657 -313 3614.0 -334.0Q3571 -355 3540.0 -396.0Q3509 -437 3509 -503Q3509 -601 3580.0 -656.5Q3651 -712 3765 -712Q3881 -712 3952.0 -656.5Q4023 -601 4028 -502H3843Q3841 -536 3818.0 -555.5Q3795 -575 3759 -575Q3728 -575 3709.0 -558.5Q3690 -542 3690 -511Q3690 -477 3722.0 -458.0Q3754 -439 3822 -417Q3890 -394 3932.5 -373.0Q3975 -352 4006.0 -312.0Q4037 -272 4037 -209Q4037 -149 4006.5 -100.0Q3976 -51 3918.0 -22.0Q3860 7 3781 7Q3704 7 3643.0 -18.0Q3582 -43 3545.5 -92.0Q3509 -141 3507 -210Z"/></svg>
+    </div>
+
+    <div class="now">
+      <div class="orb auto" id="orb"><span id="orbLetter"></span></div>
+      <h1 id="heroTitle">…</h1>
+      <p id="heroSub" class="mute"></p>
+    </div>
+
+    <label class="field"><span data-i="adapter">Network adapter</span><select id="adapter"></select></label>
+
+    <div class="opts">
+      <button id="reset" class="ghost" data-i="reset">Use automatic DNS</button>
+      <button id="flush" class="ghost" data-i="flush">Flush DNS cache</button>
+      <button id="addBtn" class="ghost" data-i="add">Add custom DNS</button>
+    </div>
+
+    <label class="chk"><input type="checkbox" id="v6"><span data-i="v6">Include IPv6 when applying</span></label>
+    <button id="setBtn" class="ghost setbtn"><span id="setIc"></span><span data-i="settings">Settings</span></button>
+  </aside>
+
+  <main>
+    <div class="wc" dir="ltr">
+      <button id="wMin" type="button" title="Minimize" aria-label="Minimize"></button>
+      <button id="wMax" type="button" title="Maximize" aria-label="Maximize"></button>
+      <button id="wClose" type="button" class="x" title="Close" aria-label="Close"></button>
+    </div>
+    <label class="search"><span id="qIc"></span><input id="q" type="text" autocomplete="off" spellcheck="false" aria-label="Search"></label>
+    <div class="top">
+      <div id="chips" class="chips"></div>
+      <button id="testBtn" class="primary">Test speed</button>
+    </div>
+    <ul id="list"></ul>
+  </main>
+</div>
+
+<dialog id="dlg">
+  <form id="cf">
+    <h3 data-i="dlgAddTitle">Add custom DNS</h3>
+    <label><span data-i="name">Name</span><input name="name" maxlength="40" required></label>
+    <label><span data-i="primary">Primary server</span><input name="a" placeholder="8.8.8.8" required dir="ltr"></label>
+    <label><span data-i="secondary">Secondary server (optional)</span><input name="b" placeholder="8.8.4.4" dir="ltr"></label>
+    <p id="err" class="bad" role="alert"></p>
+    <div class="acts end">
+      <button type="button" id="cancel" class="ghost" data-i="cancel">Cancel</button>
+      <button class="primary" data-i="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="sdlg">
+  <h3 data-i="sTitle">Settings</h3>
+  <div class="srow"><span data-i="sTheme">Theme</span><div id="segTheme" class="seg"></div></div>
+  <div class="srow"><span data-i="sAccent">Accent color</span><div id="swatches" class="sw"></div></div>
+  <div class="srow"><span data-i="sLang">Language</span><div id="segLang" class="seg"></div></div>
+  <label class="srow"><span data-i="sAuto">Test speed when ZenDNS opens</span><input type="checkbox" id="autoTest"></label>
+  <div class="srow ver"><span data-i="sVersion">Version</span><span id="ver" class="mute"></span></div>
+  <div class="acts end"><button id="sdone" class="primary" data-i="done">Done</button></div>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
