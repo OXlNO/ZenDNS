@@ -122,11 +122,11 @@ ZenDNS با رابط کاربری مدرن، ۴۵ ارائه‌دهنده DNS د
 
 **نسخه نصبی:**
 
-`ZenDNS-Setup-1.4.2.exe`
+`ZenDNS-Setup-1.4.2.rar`
 
 **نسخه پرتابل:**
 
-`ZenDNS-Portable-1.4.2.exe`
+`ZenDNS-Portable-1.4.2.rar`
 
 ### کدام نسخه را دانلود کنیم؟
 
@@ -152,7 +152,7 @@ ZenDNS با رابط کاربری مدرن، ۴۵ ارائه‌دهنده DNS د
 
 ۱. وارد صفحه [آخرین انتشار](https://github.com/OXlNO/ZenDNS/releases/latest) شوید.
 
-۲. فایل `ZenDNS-Setup-1.4.2.exe` را دانلود کنید.
+۲. فایل `ZenDNS-Setup-1.4.2.rar` را دانلود کنید.
 
 ۳. فایل نصب را اجرا کنید.
 
@@ -166,7 +166,7 @@ ZenDNS با رابط کاربری مدرن، ۴۵ ارائه‌دهنده DNS د
 
 ۱. وارد صفحه [آخرین انتشار](https://github.com/OXlNO/ZenDNS/releases/latest) شوید.
 
-۲. فایل `ZenDNS-Portable-1.4.2.exe` را دانلود کنید.
+۲. فایل `ZenDNS-Portable-1.4.2.rar` را دانلود کنید.
 
 ۳. فایل دانلودشده را اجرا کنید.
 
