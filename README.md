@@ -117,9 +117,9 @@ Get the latest version from the official GitHub Releases page.
 | **Installer** | Guided installation with custom folder selection and shortcuts. |
 | **Portable** | Runs without a traditional installation. |
 
-**Installer:** `ZenDNS-Setup-1.4.2.exe`
+**Installer:** `ZenDNS-Setup-1.4.2.rar`
 
-**Portable:** `ZenDNS-Portable-1.4.2.exe`
+**Portable:** `ZenDNS-Portable-1.4.2.rar`
 
 ### Which Edition Should You Choose?
 
@@ -144,7 +144,7 @@ Get the latest version from the official GitHub Releases page.
 ### Installer Edition
 
 1. Visit the [Latest Release](https://github.com/OXlNO/ZenDNS/releases/latest) page.
-2. Download `ZenDNS-Setup-1.4.2.exe`.
+2. Download `ZenDNS-Setup-1.4.2.rar`.
 3. Run the installer.
 4. Choose your preferred installation directory.
 5. Complete the setup wizard.
@@ -153,8 +153,8 @@ Get the latest version from the official GitHub Releases page.
 ### Portable Edition
 
 1. Visit the [Latest Release](https://github.com/OXlNO/ZenDNS/releases/latest) page.
-2. Download `ZenDNS-Portable-1.4.2.exe`.
-3. Run the downloaded executable.
+2. Download `ZenDNS-Portable-1.4.2.rar`.
+3. Run the downloaded rarcutable.
 4. Allow administrator permissions when required.
 5. Start managing your DNS settings.
 
