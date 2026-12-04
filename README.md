@@ -35,7 +35,6 @@ With automatic DNS rollback, a built-in speed and stability test, system tray in
   <img src="screenshots/main.png" alt="ZenDNS Main Interface" width="850">
 </p>
 
-*More screenshots coming soon.*
 
 ---
 
