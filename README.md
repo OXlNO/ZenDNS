@@ -14,6 +14,11 @@
   <a href="https://github.com/OXlNO/ZenDNS/issues">Report a Bug</a>
 </p>
 
+<p align="center">
+  <a href="README.md">English</a> |
+  <a href="README.fa.md">فارسی</a>
+</p>
+
 ---
 
 ## Overview
