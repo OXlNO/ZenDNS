@@ -154,7 +154,7 @@ Get the latest version from the official GitHub Releases page.
 
 1. Visit the [Latest Release](https://github.com/OXlNO/ZenDNS/releases/latest) page.
 2. Download `ZenDNS-Portable-1.4.2.rar`.
-3. Run the downloaded rarcutable.
+3. Run the downloaded executable.
 4. Allow administrator permissions when required.
 5. Start managing your DNS settings.
 
