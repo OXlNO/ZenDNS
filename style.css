@@ -11,8 +11,8 @@ html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow:hidden}
 .app{display:grid;grid-template-columns:272px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100vh}
 aside{background:var(--panel);border-inline-end:1px solid var(--line);padding:0 20px 18px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;min-height:0}
-main{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;padding:34px 10px 0 22px}
-[dir=rtl] main{padding:34px 22px 0 10px}
+main{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;padding:46px 10px 0 22px}
+[dir=rtl] main{padding:46px 22px 0 10px}
 ::-webkit-scrollbar{width:12px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--line);border:3px solid transparent;background-clip:padding-box;border-radius:8px}
@@ -96,9 +96,11 @@ dialog h3{margin-bottom:14px;font-size:18px}
 .sw button[aria-pressed=true]{border-color:var(--ink)}
 .app::after{content:"";position:fixed;inset:0;border:1px solid var(--line);pointer-events:none;z-index:60}
 main::before{content:"";position:absolute;inset:0 0 auto 0;height:30px;-webkit-app-region:drag}
-.wc{position:absolute;inset-block-start:0;inset-inline-end:0;display:flex;z-index:5;-webkit-app-region:no-drag}
-.wc button{width:46px;height:30px;padding:0;border:0;border-radius:0;display:grid;place-items:center;color:var(--mute);background:none}
-.wc button:hover{background:var(--panel2);color:var(--ink)}
+.wc{position:absolute;inset-block-start:5px;inset-inline-end:5px;display:flex;gap:2px;z-index:5;-webkit-app-region:no-drag}
+.wc button{width:42px;height:32px;padding:0;border:0;border-radius:10px;display:grid;place-items:center;color:var(--mute);background:none;transition:background .15s,color .15s,transform .1s}
+.wc button svg{display:block;stroke-width:1.7}
+.wc button:hover{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink)}
+.wc button:active{transform:scale(.93)}
 .wc button.x:hover{background:var(--rose);color:#fff}
 .wc button:focus-visible{outline-offset:-2px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);background:var(--panel2);border:1px solid var(--line);padding:11px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;max-width:80vw}
@@ -109,15 +111,68 @@ main::before{content:"";position:absolute;inset:0 0 auto 0;height:30px;-webkit-a
 #orbLetter{display:flex;align-items:center;justify-content:center;line-height:0}
 #orbLetter svg,.pi svg{display:block}
 aside .field{margin-top:12px}
-#testBtn{margin-inline-end:22px}
+.tact{display:flex;gap:8px;flex:none;margin-inline-end:22px}
 select option,select optgroup{background:var(--panel);color:var(--ink)}
 select option:checked{background:color-mix(in srgb,var(--acc) 35%,var(--panel));color:var(--ink)}
 /* Persian text reads right-to-left on its own, but the layout stays the same as English */
 [lang=fa] :is(span,strong,h1,h3,p,button,label,.note){unicode-bidi:plaintext}
 [lang=fa] .note,[lang=fa] .nm strong,[lang=fa] #cf label,[lang=fa] .field{text-align:left}
-.search{position:absolute;inset-block-start:2px;inset-inline-end:146px;width:210px;height:26px;display:flex;align-items:center;gap:7px;padding:0 10px;z-index:5;-webkit-app-region:no-drag;background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--mute);transition:border-color .15s,box-shadow .15s}
-.search:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
-.search span{display:grid;place-items:center;flex:none}
-.search input{flex:1;min-width:0;width:auto;background:none;border:0;padding:0;height:100%;font-size:13px;color:var(--ink);outline:none}
-.search input::placeholder{color:var(--mute)}
 .srow.ver{border-bottom:0;font-size:13px}
+
+/* search button + sliding search bar */
+.sq{width:36px;padding:0;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--mute);transition:border-color .15s,color .15s,background .15s}
+.sq:hover,.sq[aria-pressed=true]{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 60%,transparent);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.sbar{display:grid;grid-template-rows:0fr;opacity:0;margin-inline-end:22px;transition:grid-template-rows .22s ease,opacity .18s ease,margin-bottom .22s ease}
+.sbar.open{grid-template-rows:1fr;opacity:1;margin-bottom:12px}
+.sin{overflow:hidden;min-height:0;padding:0 3px}
+.sbar.open .sin{padding:3px}
+.pill{display:flex;align-items:center;gap:9px;height:38px;padding:0 8px 0 14px;background:var(--panel);border:1.5px solid var(--line);border-radius:999px;color:var(--mute);transition:border-color .15s,box-shadow .15s,color .15s}
+.pill:focus-within{border-color:var(--acc);color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 16%,transparent)}
+.pill span{display:grid;place-items:center;flex:none}
+.pill input{flex:1;min-width:0;width:auto;background:none;border:0;padding:0;height:100%;font-size:14px;color:var(--ink);outline:none;box-shadow:none}
+.pill input::placeholder{color:var(--mute)}
+.clr{width:26px;height:26px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:none;color:var(--mute)}
+.clr:hover{background:var(--panel2);color:var(--ink)}
+/* favorites, DoH lock, jitter line */
+.fav{flex:none;width:22px;height:22px;padding:0;border:0;background:none;color:var(--mute);opacity:.45;display:grid;place-items:center;margin-inline-start:4px;align-self:center;transition:opacity .15s,color .15s,transform .12s}
+.row:hover .fav,.fav.on{opacity:1}
+.fav:hover{color:var(--amber);transform:scale(1.15)}
+.fav.on{color:var(--amber)}
+.lk{flex:none;display:grid;place-items:center;margin-inline-start:7px;color:var(--mute);align-self:center}
+.lk.on{color:var(--acc)}
+.lat{flex-direction:column;align-items:stretch;justify-content:center;gap:3px}
+.lr{display:flex;align-items:center;gap:8px}
+.lat .sub{font-size:11px;color:var(--mute);white-space:nowrap}
+/* settings: two-line labels, scroll when tall */
+dialog{max-height:calc(100vh - 32px);overflow-y:auto}
+.lbl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lbl small{font-size:12px;color:var(--mute);line-height:1.35}
+.lbl small:empty{display:none}
+.chips{gap:4px}
+.chips button{padding:6px 10px}
+#testBtn{min-width:108px}
+dialog{padding:18px 24px 20px}
+dialog h3{margin-bottom:6px}
+.srow{padding:8px 0}
+.sw{gap:6px;max-width:262px}
+.sw button{width:20px;height:20px;box-shadow:inset 0 0 0 2px var(--panel)}
+.acts.end{margin-top:10px}
+
+/* modern switches (IPv6 + settings) */
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:38px;height:22px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);position:relative;cursor:pointer;transition:background .2s,border-color .2s;margin:0}
+input[type=checkbox]::after{content:"";position:absolute;inset-block-start:2px;inset-inline-start:2px;width:15px;height:15px;border-radius:50%;background:var(--mute);transition:transform .2s,background .2s}
+input[type=checkbox]:checked{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent}
+input[type=checkbox]:checked::after{background:#fff;transform:translateX(16px)}
+[dir=rtl] input[type=checkbox]:checked::after{transform:translateX(-16px)}
+input[type=checkbox]:disabled{opacity:.5;cursor:default}
+input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.srow input[type=checkbox]{width:38px;height:22px}
+.chk{justify-content:center;gap:10px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--mute);cursor:pointer;transition:border-color .15s,color .15s,background .15s,box-shadow .15s}
+.chk:hover{border-color:color-mix(in srgb,var(--acc) 50%,transparent);color:var(--ink)}
+.chk:has(input:checked){border-color:color-mix(in srgb,var(--acc) 60%,transparent);color:var(--ink);background:color-mix(in srgb,var(--acc) 8%,var(--bg))}
+.chk span{text-align:center}
+.gh{display:inline-flex;align-items:center;gap:8px}
+.chk span{white-space:nowrap}
+.row .acts{min-width:68px}
+.srow{padding:6px 0}
+dialog{padding:16px 24px 18px}

@@ -30,6 +30,10 @@ if errorlevel 1 (
   pause
   exit /b
 )
+set "ZEN_DIR=%cd%"
+echo Closing any old ZenDNS that is still running...
+powershell -NoProfile -Command "$ErrorActionPreference='SilentlyContinue'; Get-Process | Where-Object { $_.ProcessName -like 'ZenDNS*' -or ($_.Path -and $_.Path -like ($env:ZEN_DIR + '\*')) } | Stop-Process -Force -ErrorAction SilentlyContinue"
+for /f "usebackq" %%v in (`node -p "require('./package.json').version"`) do echo ZenDNS version %%v
 echo Starting ZenDNS...
 "node_modules\electron\dist\electron.exe" .
 if errorlevel 1 (

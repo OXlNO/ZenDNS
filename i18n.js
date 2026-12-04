@@ -1,8 +1,19 @@
 const T = {
   en: {
+    sGithub: 'GitHub', open: 'Open', searchTip: 'Search', edit: 'Edit', fav: 'Add to favorites', unfav: 'Remove from favorites', dlgEditTitle: 'Edit custom DNS', tEdited: '{n} updated',
+    tipLat: 'Median {ms} ms · best {min} ms · jitter {j} ms · loss {l}%', subLat: 'jitter {j} ms · loss {l}%',
+    tRolled: '{n} didn’t work, so your previous DNS was restored. If encrypted DNS is on, your network may be blocking it.',
+    tOffline: '{n} applied, but the internet looks offline, so it couldn’t be checked.',
+    dohOn: 'encrypted (DoH)', dohNo: 'this Windows version has no encrypted DNS', dohTip: 'Supports encrypted DNS (DoH)',
+    sRollback: 'Restore previous DNS if the internet stops working', sRollbackHint: 'Checked a few seconds after you apply a DNS',
+    sDoh: 'Encrypted DNS (DoH)', sDohHint: 'For servers marked with a lock. Needs Windows 11.',
+    sStartup: 'Start with Windows', sStartupHint: 'Opens quietly in the tray at sign-in (when tray is on)',
+    sClose: 'When I close the window', segTray: 'Minimize to tray', segExit: 'Quit',
+    tStartupFail: 'Couldn’t change the startup setting. {e}',
+    trOpen: 'Open ZenDNS', trFavs: 'Favorites', trNoFavs: 'No favorites yet', trQuit: 'Quit',
     search: 'Search DNS…', noResults: 'No DNS matches your search.', sVersion: 'Version',
     adapter: 'Network adapter', allAdapters: 'All active adapters', test: 'Test speed', testing: 'Testing…',
-    reset: 'Use automatic DNS', flush: 'Flush DNS cache', add: 'Add custom DNS', v6: 'Include IPv6 when applying', settings: 'Settings',
+    reset: 'Use automatic DNS', flush: 'Flush DNS cache', add: 'Add custom DNS', v6: 'Include IPv6', settings: 'Settings',
     All: 'All', Global: 'Global', Privacy: 'Privacy', Regional: 'Regional', Custom: 'Custom', Gaming: 'Gaming',
     apply: 'Apply', applying: 'Applying…', inuse: 'In use', fastest: 'Fastest', notTested: 'Not tested', noReply: 'No reply', remove: 'Remove',
     autoDns: 'Automatic DNS', customDns: 'Custom DNS', routerProvided: 'Provided by your router', reading: 'Reading DNS settings',
@@ -28,9 +39,20 @@ const T = {
     'n.alternate': 'Blocks ads before they load', 'n.dns0': 'European, privacy focused', 'n.pishgaman': 'Iranian ISP resolver', 'n.shatel': 'Iranian ISP resolver'
   },
   fa: {
+    sGithub: 'گیت‌هاب', open: 'باز کردن', searchTip: 'جستجو', edit: 'ویرایش', fav: 'افزودن به علاقه‌مندی‌ها', unfav: 'حذف از علاقه‌مندی‌ها', dlgEditTitle: 'ویرایش DNS شخصی', tEdited: '{n} ویرایش شد',
+    tipLat: 'میانه {ms} میلی‌ثانیه · بهترین {min} · jitter {j} · از دست رفتن {l}٪', subLat: 'jitter {j} ms · loss {l}%',
+    tRolled: '{n} کار نکرد و DNS قبلی شما برگردانده شد. اگر DNS رمزنگاری‌شده روشن است، شاید شبکه‌ی شما آن را مسدود کرده باشد.',
+    tOffline: '{n} اعمال شد، اما اینترنت قطع به نظر می‌رسد و بررسی انجام نشد.',
+    dohOn: 'رمزنگاری‌شده (DoH)', dohNo: 'این نسخه‌ی ویندوز DNS رمزنگاری‌شده ندارد', dohTip: 'پشتیبانی از DNS رمزنگاری‌شده (DoH)',
+    sRollback: 'اگر اینترنت قطع شد، DNS قبلی برگردد', sRollbackHint: 'چند ثانیه بعد از اعمال DNS بررسی می‌شود',
+    sDoh: 'DNS رمزنگاری‌شده (DoH)', sDohHint: 'برای سرورهای دارای قفل. نیاز به ویندوز ۱۱ دارد.',
+    sStartup: 'اجرا همراه ویندوز', sStartupHint: 'هنگام ورود بی‌صدا در tray باز می‌شود (وقتی tray روشن است)',
+    sClose: 'وقتی پنجره را می‌بندم', segTray: 'برو به tray', segExit: 'کامل بسته شود',
+    tStartupFail: 'تنظیم اجرا همراه ویندوز تغییر نکرد. {e}',
+    trOpen: 'باز کردن ZenDNS', trFavs: 'علاقه‌مندی‌ها', trNoFavs: 'هنوز علاقه‌مندی‌ای ندارید', trQuit: 'خروج',
     search: 'جستجوی DNS…', noResults: 'DNS‌ای با این جستجو پیدا نشد.', sVersion: 'نسخه',
     adapter: 'کارت شبکه', allAdapters: 'همه‌ی کارت‌های شبکه‌ی فعال', test: 'تست سرعت', testing: 'در حال تست…',
-    reset: 'برگشت به DNS خودکار', flush: 'پاک کردن کش DNS', add: 'افزودن DNS شخصی', v6: 'اعمال IPv6 هم', settings: 'تنظیمات',
+    reset: 'برگشت به DNS خودکار', flush: 'پاک کردن کش DNS', add: 'افزودن DNS شخصی', v6: 'شامل IPv6', settings: 'تنظیمات',
     All: 'همه', Global: 'جهانی', Privacy: 'امنیتی', Regional: 'ایرانی', Custom: 'شخصی', Gaming: 'گیمینگ',
     apply: 'اعمال', applying: 'در حال اعمال…', inuse: 'فعال', fastest: 'سریع‌ترین', notTested: 'تست نشده', noReply: 'بدون پاسخ', remove: 'حذف',
     autoDns: 'DNS خودکار', customDns: 'DNS شخصی', routerProvided: 'از طرف مودم یا روتر', reading: 'در حال خواندن تنظیمات',
@@ -56,4 +78,14 @@ const T = {
     'n.alternate': 'مسدود کردن تبلیغات پیش از بارگذاری', 'n.dns0': 'اروپایی و حافظ حریم خصوصی', 'n.pishgaman': 'DNS اپراتور ایرانی', 'n.shatel': 'DNS اپراتور ایرانی'
   }
 };
+Object.assign(T.en, {
+  'n.freenom': 'Free, no query logging', 'n.mullvad': 'No logs, privacy first', 'n.mullvadad': 'Mullvad with ad blocking',
+  'n.controldads': 'Blocks ads, trackers and malware', 'n.digitalegesellschaft': 'Swiss non-profit, no logging',
+  'n.ciracs': 'Canadian, blocks malware and phishing', 'n.yandexsafe': 'Blocks infected and fraudulent sites', 'n.tci': 'Iranian ISP resolver'
+});
+Object.assign(T.fa, {
+  'n.freenom': 'رایگان و بدون ثبت درخواست‌ها', 'n.mullvad': 'بدون لاگ، حریم خصوصی', 'n.mullvadad': 'Mullvad با مسدودسازی تبلیغات',
+  'n.controldads': 'مسدود کردن تبلیغات، ردیاب‌ها و بدافزار', 'n.digitalegesellschaft': 'غیرانتفاعی سوئیسی، بدون لاگ',
+  'n.ciracs': 'کانادایی، مسدود کردن بدافزار و فیشینگ', 'n.yandexsafe': 'مسدود کردن سایت‌های آلوده و کلاهبرداری', 'n.tci': 'DNS اپراتور ایرانی'
+});
 if (typeof module !== 'undefined') module.exports = T;

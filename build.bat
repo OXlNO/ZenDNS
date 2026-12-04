@@ -12,7 +12,14 @@ if errorlevel 1 (
   pause
   exit /b
 )
+set "ZEN_DIR=%cd%"
+echo Closing any old ZenDNS that is still running...
+powershell -NoProfile -Command "$ErrorActionPreference='SilentlyContinue'; Get-Process | Where-Object { $_.ProcessName -like 'ZenDNS*' -or ($_.Path -and $_.Path -like ($env:ZEN_DIR + '\*')) } | Stop-Process -Force -ErrorAction SilentlyContinue"
+if exist dist rmdir /s /q dist
+echo Building ZenDNS (installer + portable)...
 call npm run build
 echo.
-echo Done. Your ZenDNS.exe is in the "dist" folder.
+echo Done. Look in the "dist" folder:
+echo   ZenDNS-Setup-*.exe    = installer (opens fast every time - recommended)
+echo   ZenDNS-Portable-*.exe = portable (no install, but slower to open)
 pause

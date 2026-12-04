@@ -42,18 +42,21 @@
       <button id="wMax" type="button" title="Maximize" aria-label="Maximize"></button>
       <button id="wClose" type="button" class="x" title="Close" aria-label="Close"></button>
     </div>
-    <label class="search"><span id="qIc"></span><input id="q" type="text" autocomplete="off" spellcheck="false" aria-label="Search"></label>
     <div class="top">
       <div id="chips" class="chips"></div>
-      <button id="testBtn" class="primary">Test speed</button>
+      <div class="tact">
+        <button id="searchBtn" type="button" class="ghost sq" aria-pressed="false"></button>
+        <button id="testBtn" class="primary">Test speed</button>
+      </div>
     </div>
+    <div id="sbar" class="sbar" inert><div class="sin"><label class="pill"><span id="qIc"></span><input id="q" type="text" autocomplete="off" spellcheck="false" aria-label="Search"><button id="qClear" type="button" class="clr" aria-label="Clear"></button></label></div></div>
     <ul id="list"></ul>
   </main>
 </div>
 
 <dialog id="dlg">
   <form id="cf">
-    <h3 data-i="dlgAddTitle">Add custom DNS</h3>
+    <h3 id="dlgTitle" data-i="dlgAddTitle">Add custom DNS</h3>
     <label><span data-i="name">Name</span><input name="name" maxlength="40" required></label>
     <label><span data-i="primary">Primary server</span><input name="a" placeholder="8.8.8.8" required dir="ltr"></label>
     <label><span data-i="secondary">Secondary server (optional)</span><input name="b" placeholder="8.8.4.4" dir="ltr"></label>
@@ -71,6 +74,11 @@
   <div class="srow"><span data-i="sAccent">Accent color</span><div id="swatches" class="sw"></div></div>
   <div class="srow"><span data-i="sLang">Language</span><div id="segLang" class="seg"></div></div>
   <label class="srow"><span data-i="sAuto">Test speed when ZenDNS opens</span><input type="checkbox" id="autoTest"></label>
+  <label class="srow"><span class="lbl"><span data-i="sRollback">Restore previous DNS if the internet stops working</span><small data-i="sRollbackHint"></small></span><input type="checkbox" id="rollback"></label>
+  <label class="srow"><span class="lbl"><span data-i="sDoh">Encrypted DNS (DoH)</span><small data-i="sDohHint"></small></span><input type="checkbox" id="doh"></label>
+  <label class="srow"><span class="lbl"><span data-i="sStartup">Start with Windows</span><small data-i="sStartupHint"></small></span><input type="checkbox" id="startup" disabled></label>
+  <div class="srow"><span class="lbl"><span data-i="sClose">When I close the window</span></span><div id="segClose" class="seg"></div></div>
+  <div class="srow"><span class="lbl"><span data-i="sGithub">GitHub</span><small>OXlNO/ZenDNS</small></span><button id="ghBtn" type="button" class="ghost sm gh"><span data-i="open">Open</span></button></div>
   <div class="srow ver"><span data-i="sVersion">Version</span><span id="ver" class="mute"></span></div>
   <div class="acts end"><button id="sdone" class="primary" data-i="done">Done</button></div>
 </dialog>

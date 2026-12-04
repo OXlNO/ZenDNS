@@ -44,6 +44,17 @@ const IC = {
   lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   flag: '<path d="M5 21V4M5 5h12l-2 4 2 4H5"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  x: '<path d="M7 7l10 10M17 7L7 17"/>',
+  github: '<path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.5 11.5 0 0 1 3.003-.404c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .319.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>',
+  incognito: '<path d="M3 13h18M5.5 13l1.6-6.2a1.5 1.5 0 0 1 1.5-1.1h6.8a1.5 1.5 0 0 1 1.5 1.1L18.5 13"/><circle cx="8" cy="17" r="2.5"/><circle cx="16" cy="17" r="2.5"/><path d="M10.5 17h3"/>',
+  shieldx: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/>',
+  gauge: '<circle cx="12" cy="12" r="8.5"/><path d="M12 12l3.5-3.5M12 3.5v2M3.5 12h2M20.5 12h-2"/>',
+  cross: '<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8v8M8 12h8"/>',
+  mountain: '<path d="M3 19l6-10 4 6 2-3 6 7z"/><path d="M15 7.5h.01"/>',
+  lifebuoy: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M6 6l3.5 3.5M18 6l-3.5 3.5M6 18l3.5-3.5M18 18l-3.5-3.5"/>',
+  infinity: '<path d="M12 12c-2-3-3.5-4-5.5-4a4 4 0 0 0 0 8c2 0 3.5-1 5.5-4zm0 0c2 3 3.5 4 5.5 4a4 4 0 0 0 0-8c-2 0-3.5 1-5.5 4z"/>',
+  phone: '<path d="M6 3h3l1.5 4-2 1.5a11 11 0 0 0 6 6L16 12.5l4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4 5a2 2 0 0 1 2-2z"/>',
   wmin: '<path d="M7 12h10"/>',
   wmax: '<rect x="6.5" y="6.5" width="11" height="11" rx="1.8"/>',
   wrestore: '<rect x="5.5" y="8.5" width="10" height="10" rx="1.8"/><path d="M8.5 8.5V7a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 18.5 7v7a1.5 1.5 0 0 1-1.5 1.5h-1.5"/>',
@@ -74,6 +85,7 @@ const BUILTIN = [
   { id: 'quad9u', name: 'Quad9 Unfiltered', cat: 'Global', ic: 'shieldoff', c: '#c9a8ff', ips: ['9.9.9.10', '149.112.112.10'] },
   { id: 'adguardnf', name: 'AdGuard Non-filtering', cat: 'Global', ic: 'funnel', c: '#8fdc9f', ips: ['94.140.14.140', '94.140.14.141'] },
   { id: 'freedns', name: 'FreeDNS', cat: 'Global', ic: 'gift', c: '#ff9b7a', ips: ['37.235.1.174', '37.235.1.177'] },
+  { id: 'freenom', name: 'Freenom World', cat: 'Global', ic: 'infinity', c: '#7ee0a1', ips: ['80.80.80.80', '80.80.81.81'] },
   // Privacy & safety
   { id: 'uncensored', name: 'UncensoredDNS', cat: 'Privacy', ic: 'megaphone', c: '#ffb347', ips: ['91.239.100.100', '89.233.43.71'] },
   { id: 'dnswatch', name: 'DNS.WATCH', cat: 'Privacy', ic: 'eye', c: '#70d6ff', ips: ['84.200.69.80', '84.200.70.40'] },
@@ -89,6 +101,12 @@ const BUILTIN = [
   { id: 'opendnsfam', name: 'OpenDNS FamilyShield', cat: 'Privacy', ic: 'home', c: '#f2b23a', ips: ['208.67.222.123', '208.67.220.123'] },
   { id: 'alternate', name: 'Alternate DNS', cat: 'Privacy', ic: 'eyeoff', c: '#9fe0a8', ips: ['76.76.19.19', '76.223.122.150'] },
   { id: 'dns0', name: 'DNS0.EU', cat: 'Privacy', ic: 'leaf', c: '#7ddc9a', ips: ['193.110.81.0', '185.253.5.0'] },
+  { id: 'mullvad', name: 'Mullvad DNS', cat: 'Privacy', ic: 'incognito', c: '#ffd24a', ips: ['194.242.2.2'] },
+  { id: 'mullvadad', name: 'Mullvad Ad-blocking', cat: 'Privacy', ic: 'shieldx', c: '#ffb04a', ips: ['194.242.2.3'] },
+  { id: 'controldads', name: 'Control D Adblock', cat: 'Privacy', ic: 'gauge', c: '#ff7eb6', ips: ['76.76.2.2', '76.76.10.2'] },
+  { id: 'digitalegesellschaft', name: 'Digitale Gesellschaft', cat: 'Privacy', ic: 'cross', c: '#ff6b6b', ips: ['185.95.218.42', '185.95.218.43'] },
+  { id: 'ciracs', name: 'CIRA Canadian Shield', cat: 'Privacy', ic: 'mountain', c: '#ff8a80', ips: ['149.112.121.20', '149.112.122.20'] },
+  { id: 'yandexsafe', name: 'Yandex Safe', cat: 'Privacy', ic: 'lifebuoy', c: '#ffb36b', ips: ['77.88.8.88', '77.88.8.2'] },
   // Regional (Iran)
   { id: 'shecan', name: 'Shecan', cat: 'Regional', ic: 'key', c: '#f2c94c', ips: ['178.22.122.100', '185.51.200.2'] },
   { id: '403', name: '403.online', cat: 'Regional', ic: 'unlock', c: '#ef8a7a', ips: ['10.202.10.202', '10.202.10.102'] },
@@ -96,8 +114,22 @@ const BUILTIN = [
   { id: 'radar', name: 'Radar Game', cat: 'Regional', game: 1, ic: 'gamepad', c: '#e879b9', ips: ['10.202.10.10', '10.202.10.11'] },
   { id: 'electro', name: 'Electro', cat: 'Regional', game: 1, ic: 'bolt', c: '#ffd54a', ips: ['78.157.42.100', '78.157.42.101'] },
   { id: 'pishgaman', name: 'Pishgaman', cat: 'Regional', ic: 'wifi', c: '#79d9e8', ips: ['5.202.100.100', '5.202.100.101'] },
-  { id: 'shatel', name: 'Shatel', cat: 'Regional', ic: 'gem', c: '#ff9ec7', ips: ['85.15.1.14', '85.15.1.15'] }
+  { id: 'shatel', name: 'Shatel', cat: 'Regional', ic: 'gem', c: '#ff9ec7', ips: ['85.15.1.14', '85.15.1.15'] },
+  { id: 'tci', name: 'TCI (Mokhaberat)', cat: 'Regional', ic: 'phone', c: '#6fc5ff', ips: ['217.218.127.127', '217.218.155.155'] }
 ];
+// DNS-over-HTTPS endpoints (used when "Encrypted DNS" is on and Windows supports it)
+const DOH = {
+  google: 'https://dns.google/dns-query', cloudflare: 'https://cloudflare-dns.com/dns-query',
+  cfmalware: 'https://security.cloudflare-dns.com/dns-query', cffamily: 'https://family.cloudflare-dns.com/dns-query',
+  quad9: 'https://dns.quad9.net/dns-query', quad9u: 'https://dns10.quad9.net/dns-query',
+  adguard: 'https://dns.adguard-dns.com/dns-query', adguardfam: 'https://family.adguard-dns.com/dns-query', adguardnf: 'https://unfiltered.adguard-dns.com/dns-query',
+  opendns: 'https://doh.opendns.com/dns-query', opendnsfam: 'https://doh.familyshield.opendns.com/dns-query',
+  cleanbrowsing: 'https://doh.cleanbrowsing.org/doh/security-filter/', cbfamily: 'https://doh.cleanbrowsing.org/doh/family-filter/',
+  controld: 'https://freedns.controld.com/p0', dnssb: 'https://doh.dns.sb/dns-query', dns0: 'https://dns0.eu/', cznic: 'https://odvr.nic.cz/doh',
+  mullvad: 'https://dns.mullvad.net/dns-query', mullvadad: 'https://adblock.dns.mullvad.net/dns-query', controldads: 'https://freedns.controld.com/p2',
+  digitalegesellschaft: 'https://dns.digitale-gesellschaft.ch/dns-query', ciracs: 'https://protected.canadianshield.cira.ca/dns-query'
+};
+BUILTIN.forEach(p => { p.doh = DOH[p.id] || null; });
 // "Gaming" is a filter (p.game), not a category on the provider itself.
 const CATS = ['All', 'Global', 'Privacy', 'Regional', 'Gaming', 'Custom'];
 const inCat = (p, c) => c === 'All' || (c === 'Gaming' ? !!p.game : p.cat === c);
@@ -109,21 +141,38 @@ const ACC = {
 };
 const ALL = '__all__';
 const S = {
-  q: '',
-  adapters: [], adapter: null, custom: [], cur: null, res: {}, cat: 'All', testing: false, ready: false,
-  set: { theme: 'dark', accent: 'indigo', lang: 'en', auto: false, v6: false }
+  q: '', searchOpen: false, editId: null, startup: null,
+  adapters: [], adapter: null, custom: [], favs: [], cur: null, res: {}, det: {}, cat: 'All', testing: false, ready: false,
+  set: { theme: 'dark', accent: 'indigo', lang: 'en', auto: false, v6: false, rollback: true, doh: false, tray: false }
 };
 
 const $ = s => document.querySelector(s);
 const el = (t, c, ...k) => { const e = document.createElement(t); if (c) e.className = c; k.flat().forEach(x => e.append(x)); return e; };
 const t = (k, v = {}) => { let s = T[S.set.lang][k] ?? T.en[k] ?? k; for (const x in v) s = s.replace('{' + x + '}', v[x]); return s; };
 const all = () => [...BUILTIN, ...S.custom];
-const meta = p => ({ ic: p.ic || 'star', c: p.c || '#9aa7c2' });
+const meta = p => ({ ic: p.ic || 'sliders', c: p.c || '#9aa7c2' });
 const call = async p => { const r = await p; if (!r.ok) throw new Error(r.error); return r.data; };
 const validIp = s => /^(\d{1,3}\.){3}\d{1,3}$/.test(s) ? s.split('.').every(n => +n < 256) : /^[0-9a-f:]+$/i.test(s) && s.includes(':');
 const servers = p => [...p.ips, ...(S.set.v6 && p.v6 ? p.v6 : [])];
 const activeProv = () => S.cur && S.cur.manual ? all().find(p => p.ips.every(ip => S.cur.servers.includes(ip))) : null;
-const persist = () => { if (S.ready) zen.save({ custom: S.custom, settings: S.set }); };
+const persist = () => { if (S.ready) { zen.save({ custom: S.custom, favs: S.favs, settings: S.set }); syncTray(); } };
+const isFav = p => S.favs.includes(p.id);
+const toggleFav = p => { S.favs = isFav(p) ? S.favs.filter(x => x !== p.id) : [...S.favs, p.id]; persist(); paintList(); };
+const rank = p => {
+  const r = S.res[p.id]; if (r == null) return 1e9;
+  const d = S.det[p.id] || {};
+  return S.cat === 'Gaming' ? r + 2 * (d.jitter || 0) + 10 * (d.loss || 0) : r;   // for games, steadiness matters too
+};
+// The tray menu is built by the main process; give it the favorites and the texts it needs.
+function syncTray() {
+  const raw = k => T[S.set.lang][k] ?? T.en[k] ?? k;
+  zen.tray({
+    rollback: S.set.rollback,
+    labels: { open: raw('trOpen'), favs: raw('trFavs'), noFavs: raw('trNoFavs'), auto: raw('reset'), flush: raw('flush'), quit: raw('trQuit') },
+    msg: { applied: raw('tNowAll'), rolled: raw('tRolled'), offline: raw('tOffline'), failed: raw('tFail'), reset: raw('tReset'), flushed: raw('tFlush') },
+    favs: all().filter(isFav).map(p => ({ name: p.name, ips: servers(p), doh: S.set.doh ? p.doh : null }))
+  });
+}
 
 let tt;
 function toast(m, bad) {
@@ -159,29 +208,45 @@ function paintList() {
   const hay = p => [p.name, ...p.ips, ...(p.v6 || []), p.custom ? t('ownServer') : t('n.' + p.id)].join(' ').toLowerCase();
   let items = all().filter(p => inCat(p, S.cat) && (!q || hay(p).includes(q)));
   if (!items.length) { ul.append(el('li', 'empty', t(q || S.cat !== 'Custom' ? 'noResults' : 'emptyCustom'))); return; }
-  if (Object.keys(S.res).length && !S.testing) items = [...items].sort((a, b) => (S.res[a.id] ?? 1e9) - (S.res[b.id] ?? 1e9));
+  if (Object.keys(S.res).length && !S.testing) items = [...items].sort((a, b) => rank(a) - rank(b));
+  items = [...items].sort((a, b) => isFav(b) - isFav(a));   // favorites stay on top
   const best = !S.testing ? Object.entries(S.res).filter(([, v]) => v != null).sort((a, b) => a[1] - b[1])[0]?.[0] : null;
   const act = activeProv()?.id;
   items.forEach(p => {
-    const r = S.res[p.id], mt = meta(p);
+    const r = S.res[p.id], mt = meta(p), fav = isFav(p);
     const row = el('li', 'row' + (p.id === act ? ' active' : ''));
     const pi = el('div', 'pi', icon(mt.ic, 20)); pi.style.setProperty('--c', mt.c);
     row.append(pi);
-    row.append(el('div', 'nm', el('div', 'nr', el('strong', '', p.name), p.id === best ? el('span', 'tag', t('fastest')) : ''), el('span', 'note', p.custom ? t('ownServer') : t('n.' + p.id))));
+    const star = el('button', 'fav' + (fav ? ' on' : ''), icon('star', 15)); star.type = 'button';
+    if (fav) star.firstChild.setAttribute('fill', 'currentColor');
+    star.title = t(fav ? 'unfav' : 'fav'); star.setAttribute('aria-label', star.title); star.setAttribute('aria-pressed', fav);
+    star.onclick = () => toggleFav(p);
+    const lock = p.doh ? el('span', 'lk' + (S.set.doh ? ' on' : ''), icon('lock', 13)) : '';
+    if (lock) lock.title = t('dohTip');
+    row.append(el('div', 'nm', el('div', 'nr', el('strong', '', p.name), lock, p.id === best ? el('span', 'tag', t('fastest')) : '', star), el('span', 'note', p.custom ? t('ownServer') : t('n.' + p.id))));
     row.append(el('div', 'ips', ...p.ips.map(i => el('span', '', i))));
-    const lat = el('div', 'lat');
-    if (r === undefined) lat.append(el('span', 'ms mute', S.testing ? t('testing') : t('notTested')));
-    else if (r === null) lat.append(el('span', 'ms bad', t('noReply')));
+    const lat = el('div', 'lat'), lr = el('div', 'lr'); lat.append(lr);
+    if (r === undefined) lr.append(el('span', 'ms mute', S.testing ? t('testing') : t('notTested')));
+    else if (r === null) lr.append(el('span', 'ms bad', t('noReply')));
     else {
       const f = el('i'); f.style.width = Math.max(6, 100 - Math.min(r, 300) / 3) + '%';
       f.style.background = r < 60 ? 'var(--acc)' : r < 150 ? 'var(--amber)' : 'var(--rose)';
-      lat.append(el('div', 'meter', f), el('span', 'ms', r + ' ms'));
+      lr.append(el('div', 'meter', f), el('span', 'ms', r + ' ms'));
+      const d = S.det[p.id];
+      if (d) {
+        lat.title = t('tipLat', { ms: r, min: d.min, j: d.jitter, l: d.loss });
+        lat.append(el('small', 'sub', t('subLat', { j: d.jitter, l: d.loss })));
+      }
     }
     row.append(lat);
     const acts = el('div', 'acts');
     if (p.id === act) acts.append(el('span', 'inuse', t('inuse')));
     else { const b = el('button', 'primary sm', t('apply')); b.disabled = !S.adapter; b.onclick = () => apply(p, b); acts.append(b); }
-    if (p.custom) { const d = el('button', 'ghost sm icon', icon('trash', 16)); d.title = t('remove'); d.setAttribute('aria-label', t('remove')); d.onclick = () => removeCustom(p); acts.append(d); }
+    if (p.custom) {
+      const e = el('button', 'ghost sm icon', icon('edit', 16)); e.title = t('edit'); e.setAttribute('aria-label', t('edit')); e.onclick = () => openCustom(p);
+      const d = el('button', 'ghost sm icon', icon('trash', 16)); d.title = t('remove'); d.setAttribute('aria-label', t('remove')); d.onclick = () => removeCustom(p);
+      acts.append(e, d);
+    }
     row.append(acts);
     ul.append(row);
   });
@@ -198,20 +263,31 @@ async function refresh() {
 
 async function apply(p, b) {
   b.disabled = true; b.textContent = t('applying');
-  try { S.cur = await call(zen.apply(S.adapter, servers(p))); toast(t(S.adapter === ALL ? 'tNowAll' : 'tNow', { n: p.name })); paint(); }
-  catch (e) { toast(t('tFail', { e: e.message }), true); await refresh(); }
+  try {
+    const r = await call(zen.apply(S.adapter, servers(p), { rollback: S.set.rollback, doh: S.set.doh ? p.doh : null }));
+    S.cur = r.cur;
+    if (r.rolledBack) toast(t('tRolled', { n: p.name }), true);
+    else if (r.offline) toast(t('tOffline', { n: p.name }), true);
+    else {
+      const enc = S.set.doh && p.doh ? (r.doh === 'on' ? ' · ' + t('dohOn') : r.doh === 'unsupported' ? ' · ' + t('dohNo') : '') : '';
+      toast(t(S.adapter === ALL ? 'tNowAll' : 'tNow', { n: p.name }) + enc);
+    }
+    paint();
+  } catch (e) { toast(t('tFail', { e: e.message }), true); await refresh(); }
 }
 
 async function removeCustom(p) {
-  S.custom = S.custom.filter(x => x.id !== p.id); persist(); paintList(); toast(t('tRemoved', { n: p.name }));
+  S.custom = S.custom.filter(x => x.id !== p.id); S.favs = S.favs.filter(x => x !== p.id); persist(); paintList(); toast(t('tRemoved', { n: p.name }));
 }
 
 async function testAll() {
   if (S.testing) return;
-  S.testing = true; S.res = {}; setTest(); paintList();
+  S.testing = true; S.res = {}; S.det = {}; setTest(); paintList();
   await Promise.all(all().map(async p => {
     const r = await zen.test(p.ips[0]);
-    S.res[p.id] = r.ok ? r.data : null; paintList();
+    const d = r.ok ? r.data : null;
+    S.res[p.id] = d ? d.ms : null; if (d) S.det[p.id] = d;
+    paintList();
   }));
   S.testing = false; setTest(); paintList();
   const top = Object.entries(S.res).filter(([, v]) => v != null).sort((a, b) => a[1] - b[1])[0];
@@ -239,28 +315,52 @@ function paintSettings() {
     b.onclick = () => { S.set.accent = k; applySettings(); }; return b;
   }));
   $('#autoTest').checked = S.set.auto;
+  $('#rollback').checked = S.set.rollback; $('#doh').checked = S.set.doh;
+  $('#startup').checked = !!S.startup; $('#startup').disabled = S.startup === null;
+  seg($('#segClose'), [[true, t('segTray')], [false, t('segExit')]], !!S.set.tray, v => { S.set.tray = v; applySettings(); });
 }
 
 function applySettings(save = true) {
   const d = document.documentElement, s = S.set;
   d.dataset.theme = s.theme; d.dataset.accent = s.accent; d.lang = s.lang; d.dir = 'ltr';
   document.querySelectorAll('[data-i]').forEach(e => e.textContent = t(e.dataset.i));
-  $('#v6').checked = s.v6; $('#q').placeholder = t('search');
+  $('#v6').checked = s.v6; $('#q').placeholder = t('search'); $('#searchBtn').title = t('searchTip');
   fillAdapters(); paint(); paintSettings(); setTest();
   if (save) persist();
 }
 
 $('#testBtn').onclick = testAll;
+// Search: a button next to "Test speed" slides a search bar open above the list.
+function setSearch(open) {
+  S.searchOpen = open;
+  $('#sbar').classList.toggle('open', open); $('#sbar').inert = !open;
+  $('#searchBtn').setAttribute('aria-pressed', open);
+  if (open) setTimeout(() => $('#q').focus(), 80);
+  else if (S.q) { S.q = ''; $('#q').value = ''; paintList(); }
+}
+$('#searchBtn').onclick = () => setSearch(!S.searchOpen);
 $('#q').oninput = e => { S.q = e.target.value; paintList(); };
-$('#q').onkeydown = e => { if (e.key === 'Escape') { e.target.value = ''; S.q = ''; paintList(); e.target.blur(); } };
-document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); $('#q').focus(); $('#q').select(); } });
+$('#q').onkeydown = e => { if (e.key === 'Escape') setSearch(false); };
+$('#qClear').onclick = () => { if (S.q) { S.q = ''; $('#q').value = ''; paintList(); $('#q').focus(); } else setSearch(false); };
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); setSearch(true); $('#q').select(); }
+});
 // custom window controls (the native title bar is gone)
-const wc = (id, ic, act) => { const b = $(id); b.replaceChildren(icon(ic, 16)); b.onclick = () => zen.win(act); return b; };
+const wc = (id, ic, act) => { const b = $(id); b.replaceChildren(icon(ic, 19)); b.onclick = () => zen.win(act); return b; };
 wc('#wMin', 'wmin', 'min'); wc('#wClose', 'wclose', 'close'); wc('#wMax', 'wmax', 'max');
-zen.onWinState(m => $('#wMax').replaceChildren(icon(m ? 'wrestore' : 'wmax', 16)));
+zen.onWinState(m => $('#wMax').replaceChildren(icon(m ? 'wrestore' : 'wmax', 19)));
 $('#v6').onchange = e => { S.set.v6 = e.target.checked; persist(); };
 $('#autoTest').onchange = e => { S.set.auto = e.target.checked; persist(); };
+$('#rollback').onchange = e => { S.set.rollback = e.target.checked; persist(); };
+$('#doh').onchange = e => { S.set.doh = e.target.checked; persist(); paintList(); };
+$('#startup').onchange = async e => {
+  const want = e.target.checked; e.target.disabled = true;
+  try { S.startup = await call(zen.startupSet(want)); }
+  catch (err) { toast(t('tStartupFail', { e: err.message }), true); }
+  e.target.checked = !!S.startup; e.target.disabled = false;
+};
 $('#setBtn').onclick = () => $('#sdlg').showModal();
+$('#ghBtn').onclick = () => zen.github();
 $('#sdone').onclick = () => $('#sdlg').close();
 $('#reset').onclick = async () => {
   if (!S.adapter) return;
@@ -269,30 +369,41 @@ $('#reset').onclick = async () => {
 $('#flush').onclick = async () => {
   try { await call(zen.flush()); toast(t('tFlush')); } catch (e) { toast(t('tFlushFail', { e: e.message }), true); }
 };
-$('#addBtn').onclick = () => { $('#cf').reset(); $('#err').textContent = ''; $('#dlg').showModal(); };
+function openCustom(p) {
+  S.editId = p ? p.id : null;
+  const f = $('#cf'); f.reset(); $('#err').textContent = '';
+  $('#dlgTitle').textContent = t(p ? 'dlgEditTitle' : 'dlgAddTitle');
+  if (p) { f.elements.name.value = p.name; f.elements.a.value = p.ips[0] || ''; f.elements.b.value = p.ips[1] || ''; }
+  $('#dlg').showModal();
+}
+$('#addBtn').onclick = () => openCustom(null);
 $('#cancel').onclick = () => $('#dlg').close();
 $('#cf').onsubmit = e => {
   e.preventDefault();
   const f = new FormData(e.target), name = f.get('name').trim();
   const ips = [f.get('a').trim(), f.get('b').trim()].filter(Boolean);
   if (!name || !ips.length || !ips.every(validIp)) { $('#err').textContent = t('errAdd'); return; }
-  S.custom.push({ id: 'c' + Date.now(), name, cat: 'Custom', ips, custom: true });
-  persist(); $('#dlg').close(); S.cat = 'Custom'; paint(); toast(t('tAdded', { n: name }));
+  const old = S.editId && S.custom.find(x => x.id === S.editId);
+  if (old) { old.name = name; old.ips = ips; delete S.res[old.id]; delete S.det[old.id]; }
+  else S.custom.push({ id: 'c' + Date.now(), name, cat: 'Custom', ips, custom: true });
+  persist(); $('#dlg').close(); if (!old) S.cat = 'Custom'; paint(); toast(t(old ? 'tEdited' : 'tAdded', { n: name }));
 };
 $('#adapter').onchange = e => { S.adapter = e.target.value; S.cur = null; refresh(); };
 
 (async () => {
-  $('#setIc').append(icon('sliders', 18)); $('#qIc').append(icon('search', 15));
+  $('#setIc').append(icon('sliders', 18)); $('#qIc').append(icon('search', 16)); $('#ghBtn').prepend(icon('github', 16)); $('#qClear').append(icon('x', 14)); $('#searchBtn').append(icon('search', 17));
   zen.version().then(r => { if (r.ok) $('#ver').textContent = 'v' + r.data; });
-  const init = zen.init();  // starts immediately; PowerShell is already warming up in the main process
-  try { const d = await call(zen.load()); S.custom = d.custom || []; if (d.settings) Object.assign(S.set, d.settings); } catch {}
+  const init = zen.init();
+  zen.startupGet().then(r => { S.startup = r.ok ? r.data : false; paintSettings(); });
+  zen.onRefresh(() => refresh());  // starts immediately; PowerShell is already warming up in the main process
+  try { const d = await call(zen.load()); S.custom = d.custom || []; S.favs = d.favs || []; if (d.settings) Object.assign(S.set, d.settings); } catch {}
   applySettings(false);
   try {
     const d = await call(init);
     S.adapters = d.adapters || []; S.adapter = S.adapters.length ? ALL : null; S.cur = d.cur || null;
   } catch (e) { toast(e.message, true); }
   S.ready = true;
-  applySettings(false);
+  applySettings(false); syncTray();
   if (S.adapter && !S.cur) await refresh();
   if (S.set.auto) testAll();
 })();
