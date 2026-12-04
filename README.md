@@ -1,7 +1,7 @@
 # ZenDNS
 
 <p align="center">
-  <strong>A Modern DNS Manager for Windows</strong>
+  <img src="assets/logo.png" alt="ZenDNS Logo" width="150">
 </p>
 
 <p align="center">
