@@ -18,9 +18,8 @@ A fast, modern and beautiful DNS changer for Windows.
 
 <br>
 
-<!-- Add a screenshot of the app here, for example:
+Add a screenshot of the app here, for example:
 <p align="center"><img src="assets/screenshot.png" alt="ZenDNS screenshot" width="820"></p>
--->
 
 ## ✨ What is ZenDNS?
 
