@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------------------
+# ZenDNS — what does not belong in the repository
+# ---------------------------------------------------------------------------
+
+# Dependencies. Recreated by "npm install" from package-lock.json, and far too
+# large to keep in git (560 MB here).
+node_modules/
+
+# Build output. The installers are uploaded to GitHub Releases, never committed:
+# they are large binaries and every rebuild would add another full copy to the
+# history, which git cannot shrink again.
+dist/
+build/*.exe
+build/*.blockmap
+build/*.yml
+build/*.yaml
+
+# Checksums are written by "npm run checksums" and name the exact binaries of
+# one release. Committed they would be wrong the moment anything is rebuilt, so
+# they belong in the release assets alongside the installers.
+checksums.txt
+
+# Generated icons and installer artwork. These are produced by
+# "npm run icons" / "npm run bitmaps" from icon.png and the tools, so the
+# source of truth stays small and reviewable.
+build/icon.ico
+build/installerHeader.bmp
+build/installerSidebar.bmp
+build/uninstallerSidebar.bmp
+
+# Screenshots from tools/preview.js. Useful locally, but they go stale the
+# moment the UI changes. Release screenshots belong in the README or on the
+# Releases page instead.
+.preview/
+
+# Temporary files written while testing the UI in a browser harness.
+build/_*
+
+# Editor and OS noise
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Assistant working notes for this project — internal, not part of the app.
+.workbuddy-ai/
+
+# Local logs and crash dumps
+*.log
+npm-debug.log*
