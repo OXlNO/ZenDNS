@@ -1,237 +1,132 @@
-# ZenDNS — switch your DNS in one click
+<div align="center">
 
-ZenDNS is a small Windows app that lets you change which DNS server your
-computer uses. It is useful when a server is slow, when you want encrypted
-(DoH) lookups, or when you want to block ads and trackers by DNS alone.
+<img src="assets/logo.png" alt="ZenDNS logo" width="128" height="128">
 
-**Version 1.5.0** · Windows 10 and 11 · English and Persian
+# ZenDNS
 
----
+**Switch your DNS in one click.**
 
-## Installing it (for normal users)
+A fast, modern and beautiful DNS changer for Windows.
 
-1. Go to the **Releases** page of the project on GitHub.
-2. Download **ZenDNS-Setup-1.5.0.exe** (the installer).
-3. Double-click it and accept the administrator prompt. Windows asks for
-   administrator rights because changing DNS settings is a system-wide
-   change that only an administrator can make.
+[![Version](https://img.shields.io/badge/version-1.5.0-8B5CF6?style=for-the-badge)](https://github.com/OXlNO/ZenDNS/releases)
+[![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011-8B5CF6?style=for-the-badge&logo=windows11&logoColor=white)](https://github.com/OXlNO/ZenDNS/releases)
+[![License](https://img.shields.io/badge/license-MIT-8B5CF6?style=for-the-badge)](#-license)
+
+[**Website**](https://zendns.ir) · [**Download**](https://github.com/OXlNO/ZenDNS/releases) · [**فارسی**](README.fa.md)
+
+</div>
+
+<br>
+
+<!-- Add a screenshot of the app here, for example:
+<p align="center"><img src="assets/screenshot.png" alt="ZenDNS screenshot" width="820"></p>
+-->
+
+## ✨ What is ZenDNS?
+
+ZenDNS is a small Windows app that lets you change the DNS server your computer uses. It helps when a server is slow, when you want encrypted (DoH) lookups, or when you want to block ads and trackers with DNS alone.
+
+Pick a provider, press **Apply**, done. If something goes wrong, ZenDNS puts your old settings back for you.
+
+🌐 Learn more at **[zendns.ir](https://zendns.ir)**
+
+## 🚀 Features
+
+| | |
+|---|---|
+| ⚡ **One-click switching** | Choose from well-known public DNS servers, grouped into Global, Privacy, Regional and Gaming. |
+| 🏁 **Speed test** | Measures every server in small batches, sorts the list by speed, and lets you apply the fastest one. |
+| 🔒 **Encrypted DNS (DoH)** | Servers with a lock icon support encrypted DNS. Requires Windows 11. |
+| 🛟 **Automatic safety net** | If the internet stops working after a change, ZenDNS restores your previous DNS. |
+| 🕵️ **Leak test** | See which servers are really answering on your PC. |
+| 🔌 **All adapters at once** | Apply DNS to every active network adapter. The status shows **Mixed** if they don't match. |
+| ➕ **Your own servers** | Add custom servers: up to four IPv4 or IPv6 addresses plus an optional DoH address. |
+| ⭐ **Favorites and search** | Pin the servers you use most and find any server instantly. |
+| 🎨 **Beautiful and customizable** | Dark, light or system theme, accent colour, list density and reduced motion. |
+| 🌍 **English and Persian** | Full interface in both languages, including right-to-left layout. |
+| 📦 **Import and export** | Back up your servers and favorites, or move them to another PC. |
+| 🧰 **Network tools** | Flush the DNS cache or reset Winsock and TCP/IP in one click. |
+
+## 📥 Installation
+
+1. Open the [**Releases**](https://github.com/OXlNO/ZenDNS/releases) page.
+2. Download **`ZenDNS-Setup-1.5.0.exe`** (recommended).
+3. Run it and accept the administrator prompt.
 4. Open ZenDNS from the Start menu or the desktop shortcut.
 
-There is also a **portable** file, `ZenDNS-Portable-1.5.0.exe`. It needs no
-install, but Windows unpacks it to a temporary folder every time it starts,
-so it opens more slowly. Use the installer unless you have a reason not to.
+> **Why does ZenDNS need administrator rights?**
+> Changing DNS is a system-wide setting that only an administrator can change.
 
-> **Tip — verify the download.** Each release includes a `checksums.txt`
-> file. If you want to confirm your copy is the one from the project, open
-> PowerShell in the folder you downloaded to and run:
-> `Get-FileHash .\ZenDNS-Setup-1.5.0.exe -Algorithm SHA256`
-> then compare the value with the one in `checksums.txt`.
+A **portable** version, `ZenDNS-Portable-1.5.0.exe`, is also available. It needs no installation, but opens more slowly because Windows unpacks it on every launch.
 
----
+<details>
+<summary><b>🔐 Verify your download</b></summary>
 
-## Using it
+<br>
 
-The left panel shows the **status circle** and what your computer is using
-right now.
+Every release includes a `checksums.txt` file. Open PowerShell in your download folder and run:
 
-| What you see | What it means |
+```powershell
+Get-FileHash .\ZenDNS-Setup-1.5.0.exe -Algorithm SHA256
+```
+
+Then compare the result with the value in `checksums.txt`.
+
+</details>
+
+> **Note:** the installer is not code-signed yet, so Windows SmartScreen may show a blue warning. Click **More info → Run anyway**.
+
+## 🧭 Using ZenDNS
+
+The **status circle** on the left shows what your computer is using right now.
+
+| You see | It means |
 |---|---|
-| **Automatic DNS** | Your router is giving out the DNS servers. This is the normal, safe default. |
-| A provider name (for example *Cloudflare*) | You picked that provider and it is active. |
-| **Mixed** | You chose "all adapters" and they do not all agree. Click to see which ones differ. |
+| **Automatic DNS** | Your router provides the DNS. This is the normal default. |
+| A provider name, such as *Cloudflare* | You picked that provider and it is active. |
+| **Mixed** | Your adapters don't all use the same DNS. |
 | **Provided by your router** | Automatic mode, but Windows did not report a usable address. |
-
-Under the circle you can see the actual DNS addresses in use. Windows
-sometimes reports odd placeholder IPv6 addresses (such as `fec0:0:0:ffff::1`
-or `fe80::…`); ZenDNS hides those, because they are not real servers.
-
-### The buttons on the left
-
-- **Use automatic DNS** — go back to whatever your router provides.
-- **Flush** — clear the cached lookups so the change takes effect at once.
-- **Add DNS** — add your own server. Up to four addresses (IPv4 or IPv6),
-  plus an optional encrypted-DNS (DoH) address.
-- **Leak test** — check which servers are really answering, and whether the
-  outside world sees the provider you chose.
-
-### The list on the right
-
-- The tabs at the top filter by kind (Global, Privacy, Regional, Gaming).
-- The **magnifier** button searches. You can also press `Ctrl` + `F`.
-- The **Test speed** button measures every server and sorts the list by
-  speed. It runs in small batches so your computer stays responsive, and the
-  button shows progress such as "12 of 44".
-- The lightning bolt on a single row tests just that server.
-- The **star** marks a favorite. Favorites are shown in their own group at
-  the top.
-- The **lock** means the server supports encrypted DNS (DoH).
-- **Apply** switches to that server. The active server shows **In use**.
 
 ### Keyboard shortcuts
 
-| Key | What it does |
+| Key | Action |
 |---|---|
 | `Ctrl` + `F` | Search the list |
 | `Ctrl` + `T` | Test all servers |
 | `Enter` | Apply the selected server |
 
----
+### Good to know
 
-## Settings
+- **Start with Windows** uses a scheduled task named *ZenDNS*, because the app needs administrator rights. Turning the option off removes the task.
+- **Reset network** clears the DNS cache and rebuilds Winsock and TCP/IP. Restart Windows afterwards.
+- Your settings, servers and favorites are stored in `%APPDATA%\ZenDNS\zendns.json`. ZenDNS keeps a backup copy and restores it automatically if the file is damaged.
+- If a VPN or proxy answers DNS on your PC, ZenDNS warns you that speed-test results are not real.
 
-Click **Settings** at the bottom left. It opens as a panel in the middle of
-the window with four tabs:
+## 🛠️ Build it yourself
 
-- **Appearance** — dark, light or follow the system; accent colour; how
-  roomy the list is; language.
-- **Behavior** — test the servers automatically when the app opens; start
-  with Windows; minimize to the tray when you close the window.
-- **Network** — put the old DNS back if the internet stops working after a
-  change; use encrypted DNS (DoH); include IPv6; reset the network.
-- **About** — the version, check for updates, open the log file, the GitHub
-  page, and import/export your list.
+You need [Node.js](https://nodejs.org) (LTS) and Windows 10 or 11.
 
-### A few things worth knowing
-
-- **Start with Windows** uses a scheduled task called *ZenDNS*, because the
-  app needs administrator rights and a normal shortcut cannot grant them.
-  Turning the option off removes the task again.
-- **Encrypted DNS (DoH)** needs Windows 11. On Windows 10 the switch is
-  turned off and explains why. You can check your system with
-  `netsh dns show encryption`.
-- **Reset network** clears the DNS cache and rebuilds the Winsock and
-  TCP/IP settings. It fixes networking problems after a bad change, but
-  Windows must be restarted afterwards.
-- **Restore DNS if the internet stops working** is a safety net. A few
-  seconds after you apply a server, ZenDNS checks that the internet still
-  works. If it does not, the previous settings are put back automatically.
-
----
-
-## Where your settings live
-
-Everything is kept in a plain text file:
-
+```bash
+npm install     # once
+npm start       # run the app from the source folder
+npm run build   # create the installer and the portable file in dist/
 ```
-%APPDATA%\ZenDNS\zendns.json
-```
-
-Your custom servers, your favorites and your settings are all in there. The
-**Open log** button in Settings opens the activity log from the same folder.
-
-If the file ever becomes unreadable, ZenDNS keeps a backup copy next to it
-and falls back to that automatically.
-
----
-
-## Building it yourself
-
-You only need this if you want to change the app or make your own build.
-
-### What you need
-
-- [Node.js](https://nodejs.org) (the LTS version)
-- Windows 10 or 11
-
-### Make the files
-
-1. Open a terminal in the project folder.
-2. Run `npm install` once. This downloads what the build needs.
-3. Run `npm run build`.
-
-You will find the results in the `dist` folder:
-
-| File | What it is |
-|---|---|
-| `ZenDNS-Setup-1.5.0.exe` | The installer. Starts fast every time. Recommended. |
-| `ZenDNS-Portable-1.5.0.exe` | The portable version. No install, slower to start. |
-| `checksums.txt` | SHA-256 checksums for both files above. |
-
-### Other useful commands
 
 | Command | What it does |
 |---|---|
-| `npm start` | Run the app straight from the source folder |
 | `npm test` | Run the automatic checks |
-| `npm run icons` | Draw the app icon and the `.ico` file |
+| `npm run icons` | Draw the app icon |
 | `npm run bitmaps` | Draw the installer artwork |
 | `npm run checksums` | Write the SHA-256 checksums |
 
-### Signing the installer
+## 📄 License
 
-Unsigned installers make Windows show a blue warning screen. Two good ways to
-avoid it:
+Released under the **MIT License**.
 
-**SignPath** (free for open-source projects)
+<br>
 
-1. Create an account at [signpath.io](https://about.signpath.io) and apply
-   for free signing for your GitHub repository.
-2. Install the SignPath app in the GitHub organisation and add a workflow
-   file such as `.github/workflows/build.yml`:
+<div align="center">
 
-   ```yaml
-   name: Build
-   on:
-     push:
-       tags: ['v*']
-   jobs:
-     build:
-       runs-on: windows-latest
-       steps:
-         - uses: actions/checkout@v4
-         - uses: actions/setup-node@v4
-           with: { node-version: 20 }
-         - run: npm ci
-         - run: npm run build
-         - uses: signpath/signpath-action@v1
-           with:
-             organization-id: ${{ secrets.SIGNPATH_ORG_ID }}
-             project-id: ${{ secrets.SIGNPATH_PROJECT_ID }}
-             signing-policy: release-signing
-             artifact-configuration: SHA256
-             wait-for-artifact: false
-   ```
+Made with 💜 · **[zendns.ir](https://zendns.ir)**
 
-3. Add the three secrets (`SIGNPATH_ORG_ID`, `SIGNPATH_PROJECT_ID`,
-   `SIGNPATH_CERTIFICATE` or the API token) under
-   **Settings → Secrets → Actions**.
-
-**Azure Trusted Signing**
-
-1. Buy a Trusted Signing account in Azure and set up a signing identity.
-2. Create a code-signing certificate that your identity is allowed to use.
-3. In the build workflow, sign the two `.exe` files with the
-   `azure/trusted-signing-action`:
-
-   ```yaml
-   - uses: azure/trusted-signing-action@v0.5.1
-     with:
-       endpoint: ${{ env.AZURE_ENDPOINT }}
-       trusted-signing-account-name: ${{ env.AZURE_ACCOUNT }}
-       certificate-profile-name: ${{ env.AZURE_PROFILE }}
-       files-folder: dist
-       files-folder-filter: '*.exe'
-       output-folder: signed
-   ```
-
-4. Upload the files from `signed` as the release assets.
-
-Either way, publish the `checksums.txt` file alongside the installers so
-people can verify the download.
-
----
-
-## The server list
-
-ZenDNS ships with the well-known public DNS servers, grouped by kind. Each
-entry shows both its IPv4 and, where the provider publishes one, its IPv6
-address.
-
-Services that no longer exist have been removed — for example the old
-Oracle Dyn free resolver and Freenom World, which have both been shut down.
-
----
-
-## Licence
-
-MIT.
+</div>
