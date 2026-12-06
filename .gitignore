@@ -20,13 +20,6 @@ build/*.yaml
 # they belong in the release assets alongside the installers.
 checksums.txt
 
-# Generated icons and installer artwork. These are produced by
-# "npm run icons" / "npm run bitmaps" from icon.png and the tools, so the
-# source of truth stays small and reviewable.
-build/icon.ico
-build/installerHeader.bmp
-build/installerSidebar.bmp
-build/uninstallerSidebar.bmp
 
 # Screenshots from tools/preview.js. Useful locally, but they go stale the
 # moment the UI changes. Release screenshots belong in the README or on the
